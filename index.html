@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WK Odds Predictor</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+}
+
+header{
+background:#111827;
+padding:25px;
+text-align:center;
+border-bottom:3px solid #22c55e;
+}
+
+header h1{
+color:#22c55e;
+margin-bottom:10px;
+}
+
+.container{
+width:95%;
+max-width:1200px;
+margin:30px auto;
+}
+
+.notice{
+background:#7f1d1d;
+padding:15px;
+border-radius:10px;
+margin-bottom:25px;
+line-height:1.6;
+}
+
+.match{
+background:#1e293b;
+padding:20px;
+margin-bottom:20px;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,.3);
+}
+
+.match h2{
+margin-bottom:12px;
+}
+
+.match p{
+margin-bottom:8px;
+}
+
+.bet-btn{
+margin-top:10px;
+background:#22c55e;
+color:white;
+border:none;
+padding:12px 18px;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+transition:.3s;
+}
+
+.bet-btn:hover{
+background:#16a34a;
+}
+
+.result{
+margin-top:15px;
+padding:15px;
+background:#111827;
+border-radius:8px;
+line-height:1.6;
+}
+
+footer{
+padding:30px;
+text-align:center;
+color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>⚽ WK Odds Predictor</h1>
+<p>Selecteer een land en bekijk de geschatte kans om het WK te winnen.</p>
+</header>
+
+<div class="container">
+
+<div class="notice">
+🎟️ Loten kopen? Dat kan expliciet bij
+Cigo De Posthoorn,
+Van der Hooplaan 191,
+1185 GC Amstelveen.
+<br><br>
+⚠️ Deze website is uitsluitend bedoeld als WK-voorspellingsplatform.
+Er worden geen echte weddenschappen of geldtransacties verwerkt.
+</div>
+
+<div id="countries"></div>
+
+</div>
+
+<footer>
+WK Odds Predictor © 2026
+</footer>
+
+<script>
+
+const countries = [
+
+{
+name:"Brazilië",
+worldCups:5,
+finals:7,
+semiFinals:11,
+winChance:18
+},
+
+{
+name:"Duitsland",
+worldCups:4,
+finals:8,
+semiFinals:13,
+winChance:15
+},
+
+{
+name:"Argentinië",
+worldCups:3,
+finals:6,
+semiFinals:6,
+winChance:14
+},
+
+{
+name:"Frankrijk",
+worldCups:2,
+finals:4,
+semiFinals:7,
+winChance:13
+},
+
+{
+name:"Engeland",
+worldCups:1,
+finals:1,
+semiFinals:3,
+winChance:8
+},
+
+{
+name:"Nederland",
+worldCups:0,
+finals:3,
+semiFinals:5,
+winChance:6
+},
+
+{
+name:"Spanje",
+worldCups:1,
+finals:1,
+semiFinals:2,
+winChance:8
+},
+
+{
+name:"Portugal",
+worldCups:0,
+finals:0,
+semiFinals:3,
+winChance:5
+},
+
+{
+name:"België",
+worldCups:0,
+finals:0,
+semiFinals:2,
+winChance:4
+},
+
+{
+name:"Uruguay",
+worldCups:2,
+finals:2,
+semiFinals:5,
+winChance:7
+}
+
+];
+
+const container = document.getElementById("countries");
+
+countries.forEach((country,index)=>{
+
+container.innerHTML += `
+
+<div class="match">
+
+<h2>🏳️ ${country.name}</h2>
+
+<p>🏆 WK-titels: ${country.worldCups}</p>
+
+<p>🥈 WK-finales: ${country.finals}</p>
+
+<p>⚽ Halve finales: ${country.semiFinals}</p>
+
+<button
+class="bet-btn"
+onclick="showPrediction(${index})">
+
+Selecteer ${country.name}
+
+</button>
+
+<div
+class="result"
+id="result-${index}">
+
+Klik op de knop om de WK-voorspelling te bekijken.
+
+</div>
+
+</div>
+
+`;
+
+});
+
+function showPrediction(index){
+
+const country = countries[index];
+
+let beoordeling = "";
+
+if(country.winChance >= 15){
+beoordeling = "⭐⭐⭐⭐⭐ Topfavoriet";
+}
+else if(country.winChance >= 10){
+beoordeling = "⭐⭐⭐⭐ Sterke kanshebber";
+}
+else if(country.winChance >= 6){
+beoordeling = "⭐⭐ Redelijke outsider";
+}
+else{
+beoordeling = "⭐ Grote outsider";
+}
+
+document.getElementById(`result-${index}`).innerHTML = `
+
+<h3>📊 WK Analyse</h3>
+
+<p><strong>${country.name}</strong></p>
+
+<p>🏆 WK-titels: ${country.worldCups}</p>
+
+<p>🥈 WK-finales: ${country.finals}</p>
+
+<p>⚽ Halve finales: ${country.semiFinals}</p>
+
+<br>
+
+<p>
+Historische beoordeling:
+<strong>${beoordeling}</strong>
+</p>
+
+<br>
+
+<p style="font-size:22px;color:#22c55e;">
+
+Geschatte kans om het WK te winnen:
+
+<strong>${country.winChance}%</strong>
+
+</p>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
